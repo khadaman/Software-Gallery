@@ -319,7 +319,7 @@
                 <input type="text" id="username" placeholder="Your Full Name (e.g. Adam Khan)" autocomplete="name">
             </div>
 
-            <div class="input-group">
+            <div class="input-group" id="email-group">
                 <input type="email" id="email" placeholder="Email Address" required>
             </div>
 
@@ -354,6 +354,8 @@
             signInWithEmailAndPassword,
             updateProfile,
             sendPasswordResetEmail,
+            verifyPasswordResetCode,
+            confirmPasswordReset,
             setPersistence,
             browserSessionPersistence
         } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js";
@@ -377,6 +379,7 @@
         const authForm = document.getElementById('auth-form');
         const usernameGroup = document.getElementById('username-group');
         const usernameInput = document.getElementById('username');
+        const emailGroup = document.getElementById('email-group');
         const emailInput = document.getElementById('email');
         const passwordGroup = document.getElementById('password-group');
         const passwordInput = document.getElementById('password');
@@ -426,7 +429,7 @@
 
         // --- PASSWORD STRENGTH ALGORITHM ---
         passwordInput.addEventListener('input', () => {
-            if (authMode !== 'signup') return;
+            if (authMode !== 'signup' && authMode !== 'confirm-reset') return;
 
             const val = passwordInput.value;
             let strength = 0;
@@ -462,30 +465,67 @@
         });
 
         // --- AUTHENTICATION LOGIC ---
-        let authMode = 'login'; // 'login' | 'signup' | 'reset'
+        let authMode = 'login'; // 'login' | 'signup' | 'reset' | 'confirm-reset'
+        let resendTimer = null;
+        let resendSecondsLeft = 0;
+        let pendingOobCode = null;
+
+        function clearResendTimer() {
+            if (resendTimer) {
+                clearInterval(resendTimer);
+                resendTimer = null;
+            }
+            resendSecondsLeft = 0;
+            submitBtn.disabled = false;
+        }
+
+        function startResendCooldown(seconds = 30) {
+            clearResendTimer();
+            resendSecondsLeft = seconds;
+            submitBtn.disabled = true;
+            submitBtn.innerText = `Resend link in ${resendSecondsLeft}s`;
+            resendTimer = setInterval(() => {
+                resendSecondsLeft--;
+                if (resendSecondsLeft <= 0) {
+                    clearResendTimer();
+                    if (authMode === 'reset') {
+                        submitBtn.innerText = "Resend Password Reset Email";
+                    }
+                } else {
+                    submitBtn.innerText = `Resend link in ${resendSecondsLeft}s`;
+                }
+            }, 1000);
+        }
 
         function setAuthMode(mode) {
             authMode = mode;
+            clearResendTimer();
             passwordInput.value = "";
             errorMessage.innerText = "";
             statusMessage.style.display = 'none';
             statusMessage.innerText = "";
 
             if (mode === 'login') {
+                emailGroup.style.display = 'block';
+                emailInput.required = true;
                 usernameGroup.style.display = 'none';
                 usernameInput.required = false;
                 passwordGroup.style.display = 'block';
                 passwordInput.required = true;
+                passwordInput.placeholder = "Password";
                 forgotRow.style.display = 'flex';
                 strengthContainer.style.display = 'none';
                 submitBtn.innerText = "Sign In";
                 toggleMode.innerText = "New user? Sign up for an account.";
                 formSubtitle.innerText = "Sign in to Student Dashboard";
             } else if (mode === 'signup') {
+                emailGroup.style.display = 'block';
+                emailInput.required = true;
                 usernameGroup.style.display = 'block';
                 usernameInput.required = true;
                 passwordGroup.style.display = 'block';
                 passwordInput.required = true;
+                passwordInput.placeholder = "Password";
                 forgotRow.style.display = 'none';
                 strengthContainer.style.display = 'block';
                 strengthFill.style.width = '0%';
@@ -493,7 +533,24 @@
                 submitBtn.innerText = "Create Account";
                 toggleMode.innerText = "Already have an account? Sign in.";
                 formSubtitle.innerText = "Create your Student Dashboard account";
+            } else if (mode === 'confirm-reset') {
+                emailGroup.style.display = 'none';
+                emailInput.required = false;
+                usernameGroup.style.display = 'none';
+                usernameInput.required = false;
+                passwordGroup.style.display = 'block';
+                passwordInput.required = true;
+                passwordInput.placeholder = "Enter New Password";
+                forgotRow.style.display = 'none';
+                strengthContainer.style.display = 'block';
+                strengthFill.style.width = '0%';
+                strengthText.innerHTML = 'Password Strength: <span style="color:#ef4444;">Weak</span>';
+                submitBtn.innerText = "Save New Password";
+                toggleMode.innerText = "Back to Sign In";
+                formSubtitle.innerText = "Set your new password";
             } else {
+                emailGroup.style.display = 'block';
+                emailInput.required = true;
                 usernameGroup.style.display = 'none';
                 usernameInput.required = false;
                 passwordGroup.style.display = 'none';
@@ -505,6 +562,28 @@
                 formSubtitle.innerText = "Reset your password via email";
             }
         }
+
+        // Handle direct password reset link (?mode=resetPassword&oobCode=...)
+        (async function checkResetActionLink() {
+            const params = new URLSearchParams(window.location.search);
+            const mode = params.get('mode');
+            const oobCode = params.get('oobCode');
+            if (mode === 'resetPassword' && oobCode) {
+                setAuthMode('confirm-reset');
+                submitBtn.disabled = true;
+                submitBtn.innerText = "Verifying link...";
+                try {
+                    const emailForCode = await verifyPasswordResetCode(auth, oobCode);
+                    pendingOobCode = oobCode;
+                    formSubtitle.innerText = `Set a new password for ${emailForCode}`;
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = "Save New Password";
+                } catch (err) {
+                    errorMessage.innerText = "This reset link is invalid or expired. Please request a new one below.";
+                    setAuthMode('reset');
+                }
+            }
+        })();
 
         toggleMode.addEventListener('click', () => {
             setAuthMode(authMode === 'login' ? 'signup' : 'login');
@@ -521,20 +600,43 @@
             errorMessage.innerText = "";
             statusMessage.style.display = 'none';
 
+            if (authMode === 'confirm-reset') {
+                if (!pendingOobCode || !password) return;
+                submitBtn.disabled = true;
+                submitBtn.innerText = "Saving...";
+                try {
+                    await confirmPasswordReset(auth, pendingOobCode, password);
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                    setAuthMode('login');
+                    statusMessage.innerText = "Password updated successfully! Sign in with your new password.";
+                    statusMessage.style.display = 'block';
+                } catch (err) {
+                    errorMessage.innerText = "Could not reset password: " + err.message;
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = "Save New Password";
+                }
+                return;
+            }
+
             if (authMode === 'reset') {
                 if (!email) {
                     errorMessage.innerText = "Please enter your registered email address.";
                     return;
                 }
+                if (resendSecondsLeft > 0) return;
                 submitBtn.disabled = true;
                 submitBtn.innerText = "Sending...";
                 try {
-                    await sendPasswordResetEmail(auth, email);
-                    statusMessage.innerText = "Password reset email sent! Check your inbox (and spam folder) for the reset link.";
+                    const actionCodeSettings = {
+                        url: `${window.location.origin}/index.html`,
+                        handleCodeInApp: false
+                    };
+                    await sendPasswordResetEmail(auth, email, actionCodeSettings);
+                    statusMessage.innerText = "Reset link sent! Check your inbox and spam folder. Wait 30s before requesting another link (requesting a new link invalidates the previous one).";
                     statusMessage.style.display = 'block';
+                    startResendCooldown(30);
                 } catch (error) {
                     errorMessage.innerText = "Reset Failed: " + error.message;
-                } finally {
                     submitBtn.disabled = false;
                     submitBtn.innerText = "Send Password Reset Email";
                 }
