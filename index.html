@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axiom Workspace | Authentication</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Clean Light & Dark Product Variables */
+        :root {
+            --bg-canvas: #f6f7f9;
+            --surface: #ffffff;
+            --surface-border: #e4e4e7;
+            --text-main: #18181b;
+            --text-muted: #71717a;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-soft: rgba(37, 99, 235, 0.1);
+            --input-bg: #ffffff;
+            --shadow: 0 4px 20px rgba(16, 24, 40, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --bg-canvas: #09090b;
+            --surface: #121215;
+            --surface-border: #27272a;
+            --text-main: #fafafa;
+            --text-muted: #a1a1aa;
+            --accent: #3b82f6;
+            --accent-hover: #60a5fa;
+            --accent-soft: rgba(59, 130, 246, 0.14);
+            --input-bg: #0e0e11;
+            --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+        }
+
+        body {
+            background: var(--bg-canvas);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .ambient-glow {
+            display: none;
+        }
+
+        /* Single-Slot Sliding Theme Reel: System -> Light -> Dark */
+        .theme-switcher {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            width: 68px;
+            height: 58px;
+            padding: 0;
+            border-radius: 10px;
+            background: var(--surface);
+            border: 1px solid var(--surface-border);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            overflow: hidden;
+            box-sizing: border-box;
+            transition: border-color 0.2s ease;
+        }
+
+        .theme-switcher:hover {
+            border-color: var(--text-muted);
+        }
+
+        .theme-track {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .theme-item {
+            height: 58px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            user-select: none;
+        }
+
+        .theme-item i {
+            font-size: 1rem;
+            color: var(--accent);
+        }
+
+        .theme-item span {
+            font-family: inherit;
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .auth-container {
+            background: var(--surface);
+            padding: 40px 36px;
+            border-radius: 14px;
+            border: 1px solid var(--surface-border);
+            width: 100%;
+            max-width: 390px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--text-main);
+            font-size: 1.45rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 28px;
+            font-weight: 400;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 14px;
+            width: 100%;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--surface-border);
+            color: var(--text-main);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            box-sizing: border-box;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        input::placeholder {
+            color: var(--text-muted);
+            opacity: 0.8;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .toggle-password:hover {
+            color: var(--text-main);
+        }
+
+        .strength-container {
+            display: none;
+            text-align: left;
+            margin-top: -4px;
+            margin-bottom: 16px;
+        }
+
+        .strength-bar-bg {
+            height: 4px;
+            width: 100%;
+            background: var(--surface-border);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+
+        .strength-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: #ef4444;
+            transition: width 0.3s ease, background 0.3s ease;
+        }
+
+        .strength-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        button.primary-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--accent);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.94rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s ease;
+            margin-top: 6px;
+            margin-bottom: 16px;
+        }
+
+        button.primary-btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .toggle-text {
+            color: var(--text-muted);
+            font-size: 0.86rem;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .toggle-text:hover {
+            color: var(--accent);
+        }
+
+        #error-message {
+            color: #dc2626;
+            font-size: 0.84rem;
+            margin-bottom: 12px;
+            min-height: 18px;
+            font-weight: 500;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ambient-glow"></div>
+
+    <!-- Single-Slot Sliding Theme Reel: System -> Light -> Dark -->
+    <button class="theme-switcher" id="theme-switcher" title="Switch Theme (System → Light → Dark)"
+        aria-label="Switch Theme">
+        <div class="theme-track" id="theme-track">
+            <div class="theme-item"><i class="fa-solid fa-laptop"></i><span>System</span></div>
+            <div class="theme-item"><i class="fa-solid fa-sun"></i><span>Light</span></div>
+            <div class="theme-item"><i class="fa-solid fa-moon"></i><span>Dark</span></div>
+        </div>
+    </button>
+
+    <div class="auth-container">
+        <h1>Axiom</h1>
+        <p class="subtitle" id="form-subtitle">Sign in to Axiom Workspace</p>
+
+        <div id="error-message"></div>
+
+        <form id="auth-form">
+            <div class="input-group">
+                <input type="email" id="email" placeholder="Email Address" required>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Password" required>
+                <span class="toggle-password" id="toggle-password"><i class="fa-solid fa-eye"></i></span>
+            </div>
+
+            <div class="strength-container" id="strength-container">
+                <div class="strength-bar-bg">
+                    <div class="strength-bar-fill" id="strength-fill"></div>
+                </div>
+                <div class="strength-text" id="strength-text">Password Strength: <span
+                        style="color:#ef4444;">Weak</span></div>
+            </div>
+
+            <button type="submit" id="submit-btn" class="primary-btn">Sign In</button>
+        </form>
+
+        <p class="toggle-text" id="toggle-mode">New user? Sign up for an account.</p>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js";
+        import {
+            getAuth,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            setPersistence,
+            browserSessionPersistence
+        } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCTGWltJgpkFYfuVaiphAuERzzONhio3Kw",
+            authDomain: "student-dashboard-b13ed.firebaseapp.com",
+            projectId: "student-dashboard-b13ed",
+            storageBucket: "student-dashboard-b13ed.firebasestorage.app",
+            messagingSenderId: "177704854489",
+            appId: "1:177704854489:web:665f287ee8bf056031efc8"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // Enforce session-only persistence (wipes session automatically when browser/tab closes)
+        setPersistence(auth, browserSessionPersistence).catch(console.error);
+
+        // UI Elements
+        const authForm = document.getElementById('auth-form');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const submitBtn = document.getElementById('submit-btn');
+        const toggleMode = document.getElementById('toggle-mode');
+        const formSubtitle = document.getElementById('form-subtitle');
+        const errorMessage = document.getElementById('error-message');
+        const togglePasswordBtn = document.getElementById('toggle-password');
+
+        const strengthContainer = document.getElementById('strength-container');
+        const strengthFill = document.getElementById('strength-fill');
+        const strengthText = document.getElementById('strength-text');
+
+        // --- SLIDING THEME REEL LOGIC ---
+        const themeSwitcher = document.getElementById('theme-switcher');
+        const themeTrack = document.getElementById('theme-track');
+        const themes = ['system', 'light', 'dark'];
+
+        let currentThemeIndex = themes.indexOf(localStorage.getItem('axiom_theme') || 'system');
+        if (currentThemeIndex === -1) currentThemeIndex = 0;
+
+        function applyTheme(index) {
+            const theme = themes[index];
+            if (theme === 'system') {
+                const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.body.setAttribute('data-theme', systemPrefersDark ? 'dark' : 'light');
+            } else {
+                document.body.setAttribute('data-theme', theme);
+            }
+            themeTrack.style.transform = `translateY(-${index * 58}px)`;
+            localStorage.setItem('axiom_theme', theme);
+        }
+
+        applyTheme(currentThemeIndex);
+
+        themeSwitcher.addEventListener('click', () => {
+            currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+            applyTheme(currentThemeIndex);
+        });
+
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+            if (themes[currentThemeIndex] === 'system') applyTheme(0);
+        });
+
+        // --- PASSWORD STRENGTH ALGORITHM ---
+        passwordInput.addEventListener('input', () => {
+            if (isLoginMode) return;
+
+            const val = passwordInput.value;
+            let strength = 0;
+
+            if (val.length >= 6) strength += 25;
+            if (val.match(/[A-Z]/)) strength += 25;
+            if (val.match(/[0-9]/)) strength += 25;
+            if (val.match(/[^A-Za-z0-9]/)) strength += 25;
+
+            strengthFill.style.width = strength + '%';
+
+            if (strength <= 25) {
+                strengthFill.style.background = '#ef4444';
+                strengthText.innerHTML = 'Password Strength: <span style="color:#ef4444;">Weak</span>';
+            } else if (strength <= 75) {
+                strengthFill.style.background = '#eab308';
+                strengthText.innerHTML = 'Password Strength: <span style="color:#eab308;">Moderate</span>';
+            } else {
+                strengthFill.style.background = '#22c55e';
+                strengthText.innerHTML = 'Password Strength: <span style="color:#22c55e;">Strong</span>';
+            }
+        });
+
+        // --- PASSWORD VISIBILITY LOGIC ---
+        togglePasswordBtn.addEventListener('click', () => {
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                togglePasswordBtn.innerHTML = '<i class="fa-solid fa-eye-slash"></i>';
+            } else {
+                passwordInput.type = 'password';
+                togglePasswordBtn.innerHTML = '<i class="fa-solid fa-eye"></i>';
+            }
+        });
+
+        // --- AUTHENTICATION LOGIC ---
+        let isLoginMode = true;
+
+        toggleMode.addEventListener('click', () => {
+            isLoginMode = !isLoginMode;
+            passwordInput.value = "";
+            errorMessage.innerText = "";
+
+            if (isLoginMode) {
+                submitBtn.innerText = "Sign In";
+                toggleMode.innerText = "New user? Sign up for an account.";
+                formSubtitle.innerText = "Sign in to Axiom Workspace";
+                strengthContainer.style.display = 'none';
+            } else {
+                submitBtn.innerText = "Sign Up";
+                toggleMode.innerText = "Already have an account? Sign in.";
+                formSubtitle.innerText = "Create your Axiom account";
+                strengthContainer.style.display = 'block';
+                strengthFill.style.width = '0%';
+                strengthText.innerHTML = 'Password Strength: <span style="color:#ef4444;">Weak</span>';
+            }
+        });
+
+        authForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = emailInput.value;
+            const password = passwordInput.value;
+            errorMessage.innerText = "";
+
+            await setPersistence(auth, browserSessionPersistence);
+
+            if (isLoginMode) {
+                signInWithEmailAndPassword(auth, email, password)
+                    .then(() => {
+                        document.body.style.opacity = '0';
+                        setTimeout(() => {
+                            window.location.href = "dashboard.html";
+                        }, 450);
+                    })
+                    .catch((error) => {
+                        passwordInput.value = "";
+                        errorMessage.innerText = error.code === 'auth/invalid-credential'
+                            ? "Access Denied: Incorrect email or password."
+                            : "Access Denied: " + error.message;
+
+                        errorMessage.style.animation = 'none';
+                        setTimeout(() => errorMessage.style.animation = 'shake 0.5s ease-in-out', 10);
+                    });
+            } else {
+                createUserWithEmailAndPassword(auth, email, password)
+                    .then(() => {
+                        alert("Account created successfully! Please Sign In to start your session.");
+                        toggleMode.click();
+                    })
+                    .catch((error) => {
+                        errorMessage.innerText = "Sign Up Failed: " + error.message;
+                    });
+            }
+        });
+    </script>
+</body>
+
+</html>
