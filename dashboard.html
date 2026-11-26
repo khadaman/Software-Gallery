@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Axiom Workspace | Command Center</title>
+    <title>Student Dashboard</title>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
         rel="stylesheet">
@@ -504,6 +504,63 @@
         .card-title i {
             color: var(--accent);
             font-size: 12px;
+        }
+
+        /* ---- Overview Stats Strip ---- */
+        .overview-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--surface-border);
+            border-radius: var(--radius-lg);
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            transition: border-color var(--transition);
+        }
+
+        .stat-card:hover {
+            border-color: var(--accent-border);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .stat-label i {
+            color: var(--accent);
+            font-size: 11.5px;
+        }
+
+        .stat-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .stat-sub {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         /* ---- Telemetry Strip ---- */
@@ -1553,6 +1610,9 @@
 
         /* ---- Responsive ---- */
         @media (max-width: 1024px) {
+            .overview-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
             .telemetry-grid {
                 grid-template-columns: 1fr 1fr;
             }
@@ -1604,10 +1664,10 @@
         <aside class="sidebar">
             <div>
                 <div class="brand-block">
-                    <div class="brand-mark">A</div>
+                    <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
                     <div>
-                        <div class="brand-name">Axiom</div>
-                        <div class="brand-sub">Workspace</div>
+                        <div class="brand-name">Student</div>
+                        <div class="brand-sub">Dashboard</div>
                     </div>
                 </div>
 
@@ -1694,6 +1754,29 @@
 
             <!-- VIEW 1: WORKSPACE -->
             <section class="view-section active" id="view-workspace">
+                <div class="overview-strip">
+                    <div class="stat-card">
+                        <div class="stat-label"><span>Next Exam</span><i class="fa-solid fa-hourglass-half"></i></div>
+                        <div class="stat-value" id="stat-next-exam">None</div>
+                        <div class="stat-sub" id="stat-next-exam-sub">Add exams below</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label"><span>Today's Classes</span><i class="fa-solid fa-chalkboard-user"></i></div>
+                        <div class="stat-value" id="stat-today-classes">0</div>
+                        <div class="stat-sub" id="stat-today-classes-sub">Configure in Schedule</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label"><span>Pending Tasks</span><i class="fa-solid fa-list-check"></i></div>
+                        <div class="stat-value" id="stat-pending-tasks">0</div>
+                        <div class="stat-sub" id="stat-pending-tasks-sub">All clear</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label"><span>Attendance</span><i class="fa-solid fa-user-check"></i></div>
+                        <div class="stat-value" id="stat-attendance">--%</div>
+                        <div class="stat-sub" id="stat-attendance-sub">Overall rate</div>
+                    </div>
+                </div>
+
                 <div class="telemetry-grid">
                     <!-- Weather -->
                     <div class="card">
@@ -2117,46 +2200,20 @@
         let cachedPrayerTimings = null;
         let cachedPrayerCity = "Local";
         let selectedDay = todayDayName;
+        let unsubscribeExams = null;
+        let unsubscribeTasks = null;
 
-        // Default 7-Day Weekly Schedule Structure (Class-Aware + Fixed Routine)
+        // Default 7-Day Weekly Schedule Structure (Clean Slate per Account)
         function createDefaultWeeklyRoutine() {
-            const baseSleep = { name: "Sleep & Rest", type: "fixed", start: "23:00", end: "06:30" };
+            const baseSleep = () => ({ name: "Sleep & Rest", type: "fixed", start: "23:00", end: "06:30" });
             return {
-                Monday: [
-                    baseSleep,
-                    { name: "Physics", type: "class", start: "09:00", end: "10:00" },
-                    { name: "English", type: "class", start: "10:00", end: "11:00" },
-                    { name: "ICT", type: "class", start: "11:00", end: "12:00" }
-                ],
-                Tuesday: [
-                    baseSleep,
-                    { name: "Physics", type: "class", start: "09:00", end: "10:00" },
-                    { name: "English", type: "class", start: "10:00", end: "11:00" },
-                    { name: "ICT", type: "class", start: "11:00", end: "12:00" }
-                ],
-                Wednesday: [
-                    baseSleep,
-                    { name: "Physics", type: "class", start: "09:00", end: "10:00" },
-                    { name: "English", type: "class", start: "10:00", end: "11:00" },
-                    { name: "ICT", type: "class", start: "11:00", end: "12:00" }
-                ],
-                Thursday: [
-                    baseSleep,
-                    { name: "Programming Fundamentals", type: "class", start: "09:00", end: "10:30" },
-                    { name: "Calculus", type: "class", start: "10:30", end: "12:00" }
-                ],
-                Friday: [
-                    baseSleep,
-                    { name: "Programming Fundamentals", type: "class", start: "09:00", end: "10:30" },
-                    { name: "Calculus", type: "class", start: "10:30", end: "12:00" }
-                ],
-                Saturday: [
-                    baseSleep,
-                    { name: "ICT Lab", type: "class", start: "09:00", end: "11:00" }
-                ],
-                Sunday: [
-                    baseSleep
-                ]
+                Monday: [baseSleep()],
+                Tuesday: [baseSleep()],
+                Wednesday: [baseSleep()],
+                Thursday: [baseSleep()],
+                Friday: [baseSleep()],
+                Saturday: [baseSleep()],
+                Sunday: [baseSleep()]
             };
         }
 
@@ -2241,19 +2298,54 @@
         updateClock();
 
         // --- 4. AUTHENTICATION GUARD ---
+        function getUserGreetingName(user) {
+            if (!user) return "Student";
+            if (user.displayName && user.displayName.trim()) return user.displayName.trim();
+            return (user.email || "Student").split('@')[0];
+        }
+
+        function updateTodayClassesStat() {
+            const todayClasses = (weeklyRoutine[todayDayName] || []).filter(b => (b.type || 'class') === 'class');
+            const valEl = document.getElementById('stat-today-classes');
+            const subEl = document.getElementById('stat-today-classes-sub');
+            if (!valEl || !subEl) return;
+            valEl.innerText = todayClasses.length;
+            subEl.innerText = todayClasses.length > 0
+                ? todayClasses.map(c => c.name).slice(0, 2).join(', ') + (todayClasses.length > 2 ? ` +${todayClasses.length - 2}` : '')
+                : `No classes on ${todayDayName}`;
+        }
+
         onAuthStateChanged(auth, async (user) => {
             if (!user) {
                 window.location.href = "index.html";
                 return;
             }
+            // Reset all in-memory user state before loading the signed-in account
             currentUser = user;
-            document.getElementById('user-email').innerText = user.email;
+            weeklyRoutine = createDefaultWeeklyRoutine();
+            cachedExams = [];
+            existingTaskNames = [];
+            attendanceState = { logs: {}, lastClassDate: "", gpaCourses: [] };
+            alertShownThisSession = false;
+            attendanceNotifiedToday = false;
+            gpaNotifiedToday = false;
+
+            const displayName = getUserGreetingName(user);
+            VIEW_META.workspace.subtitle = `Welcome, ${displayName} — exams, daily tasks, and focus sessions`;
+            if (document.getElementById('view-workspace').classList.contains('active')) {
+                document.getElementById('page-subtitle').innerText = VIEW_META.workspace.subtitle;
+            }
+            document.getElementById('user-email').innerText = `${displayName} (${user.email})`;
+
             await loadSavedScheduleData(user.uid);
+            updateTodayClassesStat();
             await loadAttendanceData(user.uid);
             initCloudListeners(user.uid);
         });
 
         document.getElementById('logout-btn').addEventListener('click', () => {
+            if (unsubscribeExams) { unsubscribeExams(); unsubscribeExams = null; }
+            if (unsubscribeTasks) { unsubscribeTasks(); unsubscribeTasks = null; }
             signOut(auth).then(() => {
                 window.location.href = "index.html";
             });
@@ -2268,7 +2360,7 @@
             }
             Notification.requestPermission().then(permission => {
                 if (permission === "granted") {
-                    new Notification("Axiom Workspace Alerts Active", {
+                    new Notification("Student Dashboard Alerts Active", {
                         body: "You will receive automated study alerts for upcoming exams."
                     });
                     notifyBtn.style.borderColor = "var(--success)";
@@ -2277,16 +2369,30 @@
             });
         });
 
-        function triggerExamNotification(subject, daysLeft) {
-            const msg = daysLeft === 0
-                ? `TODAY IS EXAM DAY: ${subject}! Review your final notes.`
-                : `Study Alert: "${subject}" exam is in ${daysLeft} day(s)!`;
+        function updateExamAlertBanner(urgentExams) {
+            const banner = document.getElementById('urgent-banner');
+            const bannerText = document.getElementById('urgent-banner-text');
+            if (!urgentExams || urgentExams.length === 0) {
+                banner.style.display = 'none';
+                return;
+            }
 
-            document.getElementById('urgent-banner-text').innerText = msg;
-            document.getElementById('urgent-banner').style.display = 'flex';
+            const summary = urgentExams.map(u => {
+                const when = u.daysLeft === 0 ? 'TODAY' : `in ${u.daysLeft}d`;
+                return `${u.subject} (${when})`;
+            }).join(' • ');
+
+            const msg = urgentExams.length === 1
+                ? (urgentExams[0].daysLeft === 0
+                    ? `TODAY IS EXAM DAY: ${urgentExams[0].subject}! Review your final notes.`
+                    : `Study Alert: "${urgentExams[0].subject}" exam is in ${urgentExams[0].daysLeft} day(s)!`)
+                : `Upcoming Exams (${urgentExams.length}): ${summary}`;
+
+            bannerText.innerText = msg;
+            banner.style.display = 'flex';
 
             if (!alertShownThisSession && "Notification" in window && Notification.permission === "granted") {
-                new Notification("Axiom Exam Radar", { body: msg });
+                new Notification("Student Dashboard Exam Alert", { body: msg });
                 alertShownThisSession = true;
             }
         }
@@ -2297,17 +2403,24 @@
 
         // --- 6. CLOUD FIRESTORE: EXAM RADAR & PENDING DAILY TASKS ---
         function initCloudListeners(uid) {
+            if (unsubscribeExams) { unsubscribeExams(); unsubscribeExams = null; }
+            if (unsubscribeTasks) { unsubscribeTasks(); unsubscribeTasks = null; }
+
             // A. Exams & Syllabi Listener
             const examsRef = collection(db, "users", uid, "exams");
             const examsQuery = query(examsRef, orderBy("date", "asc"));
 
-            onSnapshot(examsQuery, (snapshot) => {
+            unsubscribeExams = onSnapshot(examsQuery, (snapshot) => {
                 const examList = document.getElementById('exam-list');
                 examList.innerHTML = "";
                 cachedExams = [];
+                const urgentExams = [];
 
                 if (snapshot.empty) {
-                    examList.innerHTML = `<div class="empty-state">No courses or exams tracked yet. Add your subjects & syllabi above so the Timetable Engine can build class-aligned study plans.</div>`;
+                    examList.innerHTML = `<div class="empty-state">No courses or exams tracked yet. Add your subjects & syllabi above so the Schedule Engine can build class-aligned study plans.</div>`;
+                    updateExamAlertBanner([]);
+                    document.getElementById('stat-next-exam').innerText = 'None';
+                    document.getElementById('stat-next-exam-sub').innerText = 'Add exams below';
                     return;
                 }
 
@@ -2340,11 +2453,11 @@
                     } else if (diffDays === 0) {
                         urgencyClass = "urgent";
                         badgeText = data.time ? `TODAY • ${data.time}` : "TODAY";
-                        triggerExamNotification(data.subject, 0);
+                        urgentExams.push({ subject: data.subject, daysLeft: 0 });
                     } else if (diffDays <= 2) {
                         urgencyClass = "urgent";
                         badgeText = `${diffDays}D LEFT • PRIORITY`;
-                        triggerExamNotification(data.subject, diffDays);
+                        urgentExams.push({ subject: data.subject, daysLeft: diffDays });
                     } else if (diffDays <= 7) {
                         urgencyClass = "soon";
                         badgeText = `${diffDays}D LEFT • PREP`;
@@ -2465,13 +2578,26 @@
                     renderExamViewMode();
                     examList.appendChild(card);
                 });
+
+                updateExamAlertBanner(urgentExams);
+
+                const nextActive = cachedExams.find(ex => !ex.isCompleted && ex.diffDays >= 0);
+                if (nextActive) {
+                    document.getElementById('stat-next-exam').innerText = nextActive.subject;
+                    document.getElementById('stat-next-exam-sub').innerText = nextActive.diffDays === 0
+                        ? (nextActive.time ? `Today at ${nextActive.time}` : 'Today')
+                        : `In ${nextActive.diffDays} day${nextActive.diffDays === 1 ? '' : 's'}`;
+                } else {
+                    document.getElementById('stat-next-exam').innerText = 'All Done';
+                    document.getElementById('stat-next-exam-sub').innerText = 'No upcoming exams';
+                }
             });
 
             // B. Pending Daily Tasks Listener
             const tasksRef = collection(db, "users", uid, "tasks");
             const tasksQuery = query(tasksRef, orderBy("createdAt", "desc"));
 
-            onSnapshot(tasksQuery, (snapshot) => {
+            unsubscribeTasks = onSnapshot(tasksQuery, (snapshot) => {
                 const taskList = document.getElementById('task-list');
                 taskList.innerHTML = "";
                 existingTaskNames = [];
@@ -2480,6 +2606,8 @@
                 if (snapshot.empty) {
                     taskList.innerHTML = `<div class="empty-state">All clear. Add a unique daily task above.</div>`;
                     document.getElementById('task-counter').innerText = "0 left";
+                    document.getElementById('stat-pending-tasks').innerText = "0";
+                    document.getElementById('stat-pending-tasks-sub').innerText = "All clear";
                     return;
                 }
 
@@ -2562,6 +2690,8 @@
                 });
 
                 document.getElementById('task-counter').innerText = `${pendingCount} left`;
+                document.getElementById('stat-pending-tasks').innerText = pendingCount;
+                document.getElementById('stat-pending-tasks-sub').innerText = pendingCount === 0 ? 'All completed' : `${pendingCount} task${pendingCount === 1 ? '' : 's'} remaining`;
             });
         }
 
@@ -3343,7 +3473,14 @@
                 if (data.weeklyRoutine) weeklyRoutine = data.weeklyRoutine;
                 if (data.planGroups && data.summaryHtml) {
                     renderPlanGroups(data.planGroups, data.summaryHtml);
+                } else {
+                    document.getElementById('feasibility-bar').innerHTML = '<span>Add your classes on the left and exams in Dashboard, then generate your plan.</span>';
+                    document.getElementById('schedule-slots').innerHTML = '<div class="empty-state">Your generated study slots will appear here.</div>';
                 }
+            } else {
+                weeklyRoutine = createDefaultWeeklyRoutine();
+                document.getElementById('feasibility-bar').innerHTML = '<span>Add your classes on the left and exams in Dashboard, then generate your plan.</span>';
+                document.getElementById('schedule-slots').innerHTML = '<div class="empty-state">Your generated study slots will appear here.</div>';
             }
             updateDayTabUI();
         }
@@ -3405,7 +3542,7 @@
                         playChime();
                         startBtn.innerHTML = `<i class="fa-solid fa-play"></i> Start`;
                         if ("Notification" in window && Notification.permission === "granted") {
-                            new Notification("Axiom Focus Engine", { body: "Timer session complete!" });
+                            new Notification("Student Dashboard Focus Timer", { body: "Timer session complete!" });
                         }
                     }
                 }, 1000);
@@ -3692,7 +3829,7 @@
                 const params = {
                     model: getSelectedGeminiModel(),
                     input: promptText,
-                    system_instruction: `You are Axiom Study Assistant, a concise, practical university study planner embedded in a student dashboard. ALWAYS respect the Current Date & Local Time in the context below: never suggest studying "this morning" or "this afternoon" if it is already evening/night, ignore schedule blocks marked [PAST/DONE], and never tell the student to prepare for an exam marked COMPLETED / ALREADY PASSED—focus only on remaining upcoming exams and tonight's available hours.\n\n${getDashboardContextSnapshot()}`
+                    system_instruction: `You are the AI Tutor inside Student Dashboard, a concise, practical university study planner. ALWAYS respect the Current Date & Local Time in the context below: never suggest studying "this morning" or "this afternoon" if it is already evening/night, ignore schedule blocks marked [PAST/DONE], and never tell the student to prepare for an exam marked COMPLETED / ALREADY PASSED—focus only on remaining upcoming exams and tonight's available hours.\n\n${getDashboardContextSnapshot()}`
                 };
                 if (aiLastInteractionId) {
                     params.previous_interaction_id = aiLastInteractionId;
@@ -3753,7 +3890,7 @@
             const topicHint = pendingTopics.length ? pendingTopics.slice(0, 3).join(', ') : subjectName;
 
             appendAiMessage('user', `Generate 3-question quiz: ${subjectName} (${topicHint})`);
-            const loadingEl = appendAiMessage('assistant', '<i class="fa-solid fa-spinner fa-spin"></i> Generating interactive quiz...', 'Axiom Quiz');
+            const loadingEl = appendAiMessage('assistant', '<i class="fa-solid fa-spinner fa-spin"></i> Generating interactive quiz...', 'Practice Quiz');
             setAiLoading(true);
 
             try {
@@ -3839,7 +3976,7 @@
             if (aiBusy) return;
 
             appendAiMessage('user', 'Suggest 3 concrete study tasks for today');
-            const loadingEl = appendAiMessage('assistant', '<i class="fa-solid fa-spinner fa-spin"></i> Analyzing exams & tasks...', 'Axiom Task Planner');
+            const loadingEl = appendAiMessage('assistant', '<i class="fa-solid fa-spinner fa-spin"></i> Analyzing exams & tasks...', 'Task Planner');
             setAiLoading(true);
 
             try {
@@ -4075,8 +4212,20 @@
             const entries = Object.entries(stats);
             if (entries.length === 0) {
                 summaryEl.innerHTML = `<div class="empty-state">Log your first class check-in to track attendance %.</div>`;
+                document.getElementById('stat-attendance').innerText = '--%';
+                document.getElementById('stat-attendance-sub').innerText = 'No check-ins yet';
                 return;
             }
+
+            let totalAttended = 0;
+            let totalConducted = 0;
+            entries.forEach(([, s]) => {
+                totalAttended += s.attended;
+                totalConducted += s.conducted;
+            });
+            const overallPct = totalConducted > 0 ? Math.round((totalAttended / totalConducted) * 100) : 100;
+            document.getElementById('stat-attendance').innerText = `${overallPct}%`;
+            document.getElementById('stat-attendance-sub').innerText = `${totalAttended}/${totalConducted} classes attended`;
 
             summaryEl.innerHTML = entries.map(([subj, s]) => {
                 const pct = s.conducted > 0 ? Math.round((s.attended / s.conducted) * 100) : 100;
@@ -4183,7 +4332,7 @@
                     banner.style.display = 'flex';
 
                     if (!attendanceNotifiedToday && "Notification" in window && Notification.permission === "granted") {
-                        new Notification("Axiom Attendance Check-In", {
+                        new Notification("Student Dashboard Attendance", {
                             body: `Classes ended for ${todayDayName}. Log whether each class was attended or not conducted.`
                         });
                         attendanceNotifiedToday = true;
@@ -4195,7 +4344,7 @@
             if (attendanceState.lastClassDate && todayStr >= attendanceState.lastClassDate && !gpaNotifiedToday) {
                 gpaNotifiedToday = true;
                 if ("Notification" in window && Notification.permission === "granted") {
-                    new Notification("Axiom Semester GPA Ready", {
+                    new Notification("Student Dashboard Semester GPA", {
                         body: "Your last class date has arrived. Open Attendance & GPA to finalize grades and view your GPA."
                     });
                 }

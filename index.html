@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Axiom Workspace | Authentication</title>
+    <title>Student Dashboard | Sign In</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -245,6 +245,36 @@
             font-weight: 500;
         }
 
+        #status-message {
+            color: #16a34a;
+            font-size: 0.84rem;
+            margin-bottom: 12px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .auth-row-links {
+            display: flex;
+            justify-content: flex-end;
+            margin: -6px 0 12px;
+        }
+
+        .link-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .link-btn:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
         @keyframes shake {
 
             0%,
@@ -278,19 +308,28 @@
     </button>
 
     <div class="auth-container">
-        <h1>Axiom</h1>
-        <p class="subtitle" id="form-subtitle">Sign in to Axiom Workspace</p>
+        <h1>Student Dashboard</h1>
+        <p class="subtitle" id="form-subtitle">Sign in to Student Dashboard</p>
 
         <div id="error-message"></div>
+        <div id="status-message"></div>
 
         <form id="auth-form">
+            <div class="input-group" id="username-group" style="display: none;">
+                <input type="text" id="username" placeholder="Your Full Name (e.g. Adam Khan)" autocomplete="name">
+            </div>
+
             <div class="input-group">
                 <input type="email" id="email" placeholder="Email Address" required>
             </div>
 
-            <div class="input-group">
+            <div class="input-group" id="password-group">
                 <input type="password" id="password" placeholder="Password" required>
                 <span class="toggle-password" id="toggle-password"><i class="fa-solid fa-eye"></i></span>
+            </div>
+
+            <div class="auth-row-links" id="forgot-row">
+                <button type="button" class="link-btn" id="forgot-password-btn">Forgot password?</button>
             </div>
 
             <div class="strength-container" id="strength-container">
@@ -313,6 +352,8 @@
             getAuth,
             createUserWithEmailAndPassword,
             signInWithEmailAndPassword,
+            updateProfile,
+            sendPasswordResetEmail,
             setPersistence,
             browserSessionPersistence
         } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js";
@@ -334,12 +375,18 @@
 
         // UI Elements
         const authForm = document.getElementById('auth-form');
+        const usernameGroup = document.getElementById('username-group');
+        const usernameInput = document.getElementById('username');
         const emailInput = document.getElementById('email');
+        const passwordGroup = document.getElementById('password-group');
         const passwordInput = document.getElementById('password');
+        const forgotRow = document.getElementById('forgot-row');
+        const forgotPasswordBtn = document.getElementById('forgot-password-btn');
         const submitBtn = document.getElementById('submit-btn');
         const toggleMode = document.getElementById('toggle-mode');
         const formSubtitle = document.getElementById('form-subtitle');
         const errorMessage = document.getElementById('error-message');
+        const statusMessage = document.getElementById('status-message');
         const togglePasswordBtn = document.getElementById('toggle-password');
 
         const strengthContainer = document.getElementById('strength-container');
@@ -379,7 +426,7 @@
 
         // --- PASSWORD STRENGTH ALGORITHM ---
         passwordInput.addEventListener('input', () => {
-            if (isLoginMode) return;
+            if (authMode !== 'signup') return;
 
             const val = passwordInput.value;
             let strength = 0;
@@ -415,37 +462,88 @@
         });
 
         // --- AUTHENTICATION LOGIC ---
-        let isLoginMode = true;
+        let authMode = 'login'; // 'login' | 'signup' | 'reset'
 
-        toggleMode.addEventListener('click', () => {
-            isLoginMode = !isLoginMode;
+        function setAuthMode(mode) {
+            authMode = mode;
             passwordInput.value = "";
             errorMessage.innerText = "";
+            statusMessage.style.display = 'none';
+            statusMessage.innerText = "";
 
-            if (isLoginMode) {
+            if (mode === 'login') {
+                usernameGroup.style.display = 'none';
+                usernameInput.required = false;
+                passwordGroup.style.display = 'block';
+                passwordInput.required = true;
+                forgotRow.style.display = 'flex';
+                strengthContainer.style.display = 'none';
                 submitBtn.innerText = "Sign In";
                 toggleMode.innerText = "New user? Sign up for an account.";
-                formSubtitle.innerText = "Sign in to Axiom Workspace";
-                strengthContainer.style.display = 'none';
-            } else {
-                submitBtn.innerText = "Sign Up";
-                toggleMode.innerText = "Already have an account? Sign in.";
-                formSubtitle.innerText = "Create your Axiom account";
+                formSubtitle.innerText = "Sign in to Student Dashboard";
+            } else if (mode === 'signup') {
+                usernameGroup.style.display = 'block';
+                usernameInput.required = true;
+                passwordGroup.style.display = 'block';
+                passwordInput.required = true;
+                forgotRow.style.display = 'none';
                 strengthContainer.style.display = 'block';
                 strengthFill.style.width = '0%';
                 strengthText.innerHTML = 'Password Strength: <span style="color:#ef4444;">Weak</span>';
+                submitBtn.innerText = "Create Account";
+                toggleMode.innerText = "Already have an account? Sign in.";
+                formSubtitle.innerText = "Create your Student Dashboard account";
+            } else {
+                usernameGroup.style.display = 'none';
+                usernameInput.required = false;
+                passwordGroup.style.display = 'none';
+                passwordInput.required = false;
+                forgotRow.style.display = 'none';
+                strengthContainer.style.display = 'none';
+                submitBtn.innerText = "Send Password Reset Email";
+                toggleMode.innerText = "Back to Sign In";
+                formSubtitle.innerText = "Reset your password via email";
             }
+        }
+
+        toggleMode.addEventListener('click', () => {
+            setAuthMode(authMode === 'login' ? 'signup' : 'login');
+        });
+
+        forgotPasswordBtn.addEventListener('click', () => {
+            setAuthMode('reset');
         });
 
         authForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const email = emailInput.value;
+            const email = emailInput.value.trim();
             const password = passwordInput.value;
             errorMessage.innerText = "";
+            statusMessage.style.display = 'none';
+
+            if (authMode === 'reset') {
+                if (!email) {
+                    errorMessage.innerText = "Please enter your registered email address.";
+                    return;
+                }
+                submitBtn.disabled = true;
+                submitBtn.innerText = "Sending...";
+                try {
+                    await sendPasswordResetEmail(auth, email);
+                    statusMessage.innerText = "Password reset email sent! Check your inbox (and spam folder) for the reset link.";
+                    statusMessage.style.display = 'block';
+                } catch (error) {
+                    errorMessage.innerText = "Reset Failed: " + error.message;
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = "Send Password Reset Email";
+                }
+                return;
+            }
 
             await setPersistence(auth, browserSessionPersistence);
 
-            if (isLoginMode) {
+            if (authMode === 'login') {
                 signInWithEmailAndPassword(auth, email, password)
                     .then(() => {
                         document.body.style.opacity = '0';
@@ -463,10 +561,17 @@
                         setTimeout(() => errorMessage.style.animation = 'shake 0.5s ease-in-out', 10);
                     });
             } else {
+                const displayName = usernameInput.value.trim();
+                if (!displayName) {
+                    errorMessage.innerText = "Please enter your name.";
+                    return;
+                }
                 createUserWithEmailAndPassword(auth, email, password)
-                    .then(() => {
-                        alert("Account created successfully! Please Sign In to start your session.");
-                        toggleMode.click();
+                    .then(async (cred) => {
+                        await updateProfile(cred.user, { displayName });
+                        setAuthMode('login');
+                        statusMessage.innerText = `Account created for ${displayName}! Please sign in.`;
+                        statusMessage.style.display = 'block';
                     })
                     .catch((error) => {
                         errorMessage.innerText = "Sign Up Failed: " + error.message;
