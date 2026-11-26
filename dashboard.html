@@ -1829,14 +1829,7 @@
             serverTimestamp
         } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyCTGWltJgpkFYfuVaiphAuERzzONhio3Kw",
-            authDomain: "student-dashboard-b13ed.firebaseapp.com",
-            projectId: "student-dashboard-b13ed",
-            storageBucket: "student-dashboard-b13ed.firebasestorage.app",
-            messagingSenderId: "177704854489",
-            appId: "1:177704854489:web:665f287ee8bf056031efc8"
-        };
+        const configRes = await fetch("/api/config"); const firebaseConfig = await configRes.json();
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
