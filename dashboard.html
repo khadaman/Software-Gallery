@@ -9,81 +9,87 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-        <style>
+    <style>
         /* ========================================================
            AXIOM WORKSPACE — Professional Design System
         ======================================================== */
 
         /* Light Theme Tokens */
         :root {
-            --bg-canvas:        #f4f4f5;
-            --bg-sidebar:       #ffffff;
-            --surface:          #ffffff;
-            --surface-subtle:   #fafafa;
-            --surface-hover:    #f4f4f5;
-            --surface-border:   #e4e4e7;
-            --text-main:        #09090b;
-            --text-secondary:   #3f3f46;
-            --text-muted:       #71717a;
-            --text-placeholder: #a1a1aa;
-            --accent:           #2563eb;
-            --accent-hover:     #1d4ed8;
-            --accent-text:      #ffffff;
-            --accent-soft:      rgba(37,99,235,0.07);
-            --accent-border:    rgba(37,99,235,0.3);
-            --input-bg:         #ffffff;
-            --input-border:     #d4d4d8;
-            --danger:           #dc2626;
-            --danger-soft:      rgba(220,38,38,0.08);
-            --danger-border:    rgba(220,38,38,0.3);
-            --warning:          #d97706;
-            --warning-soft:     rgba(217,119,6,0.08);
-            --warning-border:   rgba(217,119,6,0.3);
-            --success:          #16a34a;
-            --success-soft:     rgba(22,163,74,0.08);
-            --success-border:   rgba(22,163,74,0.3);
-            --radius-sm:        6px;
-            --radius:           8px;
-            --radius-lg:        12px;
-            --shadow-sm:        0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
-            --shadow:           0 4px 12px rgba(0,0,0,0.08);
-            --transition:       150ms ease;
+            --bg-canvas: #f8f9fa;
+            --bg-sidebar: #ffffff;
+            --surface: #ffffff;
+            --surface-subtle: #f4f5f7;
+            --surface-hover: #eef0f3;
+            --surface-border: #e5e7eb;
+            --text-main: #0f1115;
+            --text-secondary: #374151;
+            --text-muted: #6b7280;
+            --text-placeholder: #9ca3af;
+            --accent: #5e6ad2;
+            --accent-hover: #4c57bd;
+            --accent-text: #ffffff;
+            --accent-soft: rgba(94, 106, 210, 0.08);
+            --accent-border: rgba(94, 106, 210, 0.28);
+            --input-bg: #ffffff;
+            --input-border: #d1d5db;
+            --danger: #dc2626;
+            --danger-soft: rgba(220, 38, 38, 0.08);
+            --danger-border: rgba(220, 38, 38, 0.28);
+            --warning: #d97706;
+            --warning-soft: rgba(217, 119, 6, 0.08);
+            --warning-border: rgba(217, 119, 6, 0.28);
+            --success: #16a34a;
+            --success-soft: rgba(22, 163, 74, 0.08);
+            --success-border: rgba(22, 163, 74, 0.28);
+            --radius-sm: 6px;
+            --radius: 8px;
+            --radius-lg: 10px;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: 140ms ease;
         }
 
-        /* Dark Theme Tokens */
+        /* Dark Theme Tokens (Linear-inspired) */
         [data-theme="dark"] {
-            --bg-canvas:        #0a0a0b;
-            --bg-sidebar:       #111113;
-            --surface:          #18181b;
-            --surface-subtle:   #1c1c1f;
-            --surface-hover:    #27272a;
-            --surface-border:   #2e2e32;
-            --text-main:        #fafafa;
-            --text-secondary:   #d4d4d8;
-            --text-muted:       #71717a;
-            --text-placeholder: #52525b;
-            --accent:           #3b82f6;
-            --accent-hover:     #60a5fa;
-            --accent-text:      #ffffff;
-            --accent-soft:      rgba(59,130,246,0.1);
-            --accent-border:    rgba(59,130,246,0.35);
-            --input-bg:         #111113;
-            --input-border:     #3f3f46;
-            --danger:           #ef4444;
-            --danger-soft:      rgba(239,68,68,0.1);
-            --danger-border:    rgba(239,68,68,0.3);
-            --warning:          #f59e0b;
-            --warning-soft:     rgba(245,158,11,0.1);
-            --warning-border:   rgba(245,158,11,0.3);
-            --success:          #22c55e;
-            --success-soft:     rgba(34,197,94,0.1);
-            --success-border:   rgba(34,197,94,0.3);
-            --shadow-sm:        0 1px 3px rgba(0,0,0,0.3);
-            --shadow:           0 4px 12px rgba(0,0,0,0.4);
+            --bg-canvas: #0b0c0e;
+            --bg-sidebar: #101114;
+            --surface: #15171b;
+            --surface-subtle: #1a1c21;
+            --surface-hover: #21242b;
+            --surface-border: #23252a;
+            --text-main: #f7f8f8;
+            --text-secondary: #d0d3d9;
+            --text-muted: #8a8f98;
+            --text-placeholder: #5a5f69;
+            --accent: #5e6ad2;
+            --accent-hover: #717ce0;
+            --accent-text: #ffffff;
+            --accent-soft: rgba(94, 106, 210, 0.14);
+            --accent-border: rgba(94, 106, 210, 0.35);
+            --input-bg: #101114;
+            --input-border: #2c2f36;
+            --danger: #ef4444;
+            --danger-soft: rgba(239, 68, 68, 0.1);
+            --danger-border: rgba(239, 68, 68, 0.3);
+            --warning: #f59e0b;
+            --warning-soft: rgba(245, 158, 11, 0.1);
+            --warning-border: rgba(245, 158, 11, 0.3);
+            --success: #22c55e;
+            --success-soft: rgba(34, 197, 94, 0.1);
+            --success-border: rgba(34, 197, 94, 0.3);
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
         }
 
         /* ---- Reset ---- */
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
         body {
             background: var(--bg-canvas);
@@ -208,8 +214,35 @@
             gap: 8px;
         }
 
+        .user-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 9px;
+            border-radius: var(--radius);
+            background: var(--surface-subtle);
+            border: 1px solid var(--surface-border);
+            font-size: 11.5px;
+            color: var(--text-muted);
+            overflow: hidden;
+        }
+
+        .user-pill span:last-child {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--success);
+            flex-shrink: 0;
+        }
+
         /* Theme Segmented Control */
-        .theme-seg {
+        .theme-segmented {
             display: flex;
             background: var(--surface-subtle);
             border: 1px solid var(--surface-border);
@@ -295,8 +328,13 @@
         }
 
         /* Views */
-        .view-section { display: none; }
-        .view-section.active { display: block; }
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active {
+            display: block;
+        }
 
         /* ---- Buttons ---- */
         .primary-btn {
@@ -318,8 +356,14 @@
             line-height: 1;
         }
 
-        .primary-btn:hover:not(:disabled) { background: var(--accent-hover); }
-        .primary-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .primary-btn:hover:not(:disabled) {
+            background: var(--accent-hover);
+        }
+
+        .primary-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
 
         .secondary-btn {
             padding: 7px 12px;
@@ -376,9 +420,14 @@
         }
 
         /* Action icon buttons */
-        .action-icons { display: flex; align-items: center; gap: 3px; }
+        .action-icons {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
 
-        .edit-btn, .delete-btn {
+        .edit-btn,
+        .delete-btn {
             width: 28px;
             height: 28px;
             border: none;
@@ -392,10 +441,23 @@
             transition: background var(--transition), color var(--transition);
         }
 
-        .edit-btn { color: var(--text-muted); }
-        .edit-btn:hover { background: var(--surface-hover); color: var(--text-main); }
-        .delete-btn { color: var(--text-muted); }
-        .delete-btn:hover { background: var(--danger-soft); color: var(--danger); }
+        .edit-btn {
+            color: var(--text-muted);
+        }
+
+        .edit-btn:hover {
+            background: var(--surface-hover);
+            color: var(--text-main);
+        }
+
+        .delete-btn {
+            color: var(--text-muted);
+        }
+
+        .delete-btn:hover {
+            background: var(--danger-soft);
+            color: var(--danger);
+        }
 
         /* ---- Alert Banners ---- */
         .alert-banner {
@@ -439,7 +501,10 @@
             gap: 7px;
         }
 
-        .card-title i { color: var(--accent); font-size: 12px; }
+        .card-title i {
+            color: var(--accent);
+            font-size: 12px;
+        }
 
         /* ---- Telemetry Strip ---- */
         .telemetry-grid {
@@ -457,7 +522,11 @@
             gap: 10px;
         }
 
-        .temp-row { display: flex; align-items: baseline; gap: 8px; }
+        .temp-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
 
         .temp-value {
             font-family: 'JetBrains Mono', monospace;
@@ -477,7 +546,11 @@
             border-radius: 5px;
         }
 
-        .temp-unit { font-size: 14px; color: var(--text-muted); font-weight: 400; }
+        .temp-unit {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
 
         .weather-icon-wrap {
             font-size: 32px;
@@ -491,7 +564,11 @@
             margin-top: 4px;
         }
 
-        .weather-meta { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+        .weather-meta {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
 
         /* Prayer Times Widget */
         .prayer-list {
@@ -530,7 +607,9 @@
         }
 
         .prayer-slot.next-prayer .prayer-name,
-        .prayer-slot.next-prayer .prayer-time { color: var(--accent); }
+        .prayer-slot.next-prayer .prayer-time {
+            color: var(--accent);
+        }
 
         /* Quote Widget */
         .quote-text {
@@ -575,7 +654,9 @@
             -webkit-appearance: none;
         }
 
-        input::placeholder { color: var(--text-placeholder); }
+        input::placeholder {
+            color: var(--text-placeholder);
+        }
 
         input:focus,
         select:focus {
@@ -584,7 +665,9 @@
             box-shadow: 0 0 0 3px var(--accent-soft);
         }
 
-        select { cursor: pointer; }
+        select {
+            cursor: pointer;
+        }
 
         .date-input-wrapper {
             position: relative;
@@ -720,7 +803,10 @@
         }
 
         body.focus-locked .telemetry-grid,
-        body.focus-locked #exam-card { opacity: 0.2; pointer-events: none; }
+        body.focus-locked #exam-card {
+            opacity: 0.2;
+            pointer-events: none;
+        }
 
         /* ---- Tasks ---- */
         .task-input-group {
@@ -756,7 +842,9 @@
             transition: border-color var(--transition);
         }
 
-        .task-item:hover { border-color: var(--text-muted); }
+        .task-item:hover {
+            border-color: var(--text-muted);
+        }
 
         .task-left {
             display: flex;
@@ -774,15 +862,28 @@
             flex-shrink: 0;
         }
 
-        .task-text { font-size: 13px; color: var(--text-secondary); }
+        .task-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
 
         .task-item.completed .task-text {
             text-decoration: line-through;
             color: var(--text-muted);
         }
 
-        .inline-edit-box { display: flex; flex-direction: column; gap: 8px; padding-top: 2px; }
-        .inline-edit-actions { display: flex; justify-content: flex-end; gap: 6px; }
+        .inline-edit-box {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-top: 2px;
+        }
+
+        .inline-edit-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 6px;
+        }
 
         /* ---- Timetable ---- */
         .timetable-grid {
@@ -834,7 +935,10 @@
             transition: all var(--transition);
         }
 
-        .day-tab:hover { background: var(--surface-hover); color: var(--text-main); }
+        .day-tab:hover {
+            background: var(--surface-hover);
+            color: var(--text-main);
+        }
 
         .day-tab.active {
             background: var(--accent);
@@ -862,7 +966,10 @@
         }
 
         .routine-form input,
-        .routine-form select { padding: 7px 8px; font-size: 12px; }
+        .routine-form select {
+            padding: 7px 8px;
+            font-size: 12px;
+        }
 
         .routine-list {
             display: flex;
@@ -927,7 +1034,9 @@
             overflow-y: auto;
         }
 
-        .day-plan-group { margin-bottom: 12px; }
+        .day-plan-group {
+            margin-bottom: 12px;
+        }
 
         .day-plan-header {
             font-size: 11px;
@@ -956,10 +1065,21 @@
             border-left-color: var(--surface-border);
         }
 
-        .schedule-slot.exam-priority { border-left-color: var(--danger); }
-        .schedule-slot.class-review  { border-left-color: var(--accent); }
-        .schedule-slot.revision      { border-left-color: var(--success); }
-        .schedule-slot.practice      { border-left-color: var(--warning); }
+        .schedule-slot.exam-priority {
+            border-left-color: var(--danger);
+        }
+
+        .schedule-slot.class-review {
+            border-left-color: var(--accent);
+        }
+
+        .schedule-slot.revision {
+            border-left-color: var(--success);
+        }
+
+        .schedule-slot.practice {
+            border-left-color: var(--warning);
+        }
 
         .slot-subject {
             font-size: 13px;
@@ -984,7 +1104,10 @@
             border: 1px solid var(--surface-border);
         }
 
-        .slot-focus { font-size: 12px; color: var(--text-muted); }
+        .slot-focus {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
 
         .slot-time {
             font-family: 'JetBrains Mono', monospace;
@@ -1010,8 +1133,13 @@
             padding: 12px 14px;
         }
 
-        .exam-item.urgent { border-left-color: var(--danger); }
-        .exam-item.soon   { border-left-color: var(--warning); }
+        .exam-item.urgent {
+            border-left-color: var(--danger);
+        }
+
+        .exam-item.soon {
+            border-left-color: var(--warning);
+        }
 
         .exam-top {
             display: flex;
@@ -1080,7 +1208,9 @@
             transition: all var(--transition);
         }
 
-        .topic-chip:hover { border-color: var(--text-muted); }
+        .topic-chip:hover {
+            border-color: var(--text-muted);
+        }
 
         .topic-chip.done {
             text-decoration: line-through;
@@ -1089,11 +1219,20 @@
         }
 
         /* ---- AI Study Assistant ---- */
-        .ai-key-wrap {
-            position: relative;
+        .ai-key-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
             margin-bottom: 10px;
         }
 
+        .ai-key-input-wrap,
+        .ai-key-wrap {
+            position: relative;
+            flex: 1;
+        }
+
+        .ai-key-input-wrap input,
         .ai-key-wrap input {
             padding-right: 36px;
             font-family: 'JetBrains Mono', monospace;
@@ -1148,7 +1287,10 @@
             color: var(--text-main);
         }
 
-        .ai-action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .ai-action-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
 
         .ai-feed {
             background: var(--surface-subtle);
@@ -1212,10 +1354,23 @@
             margin: 10px 0 5px;
         }
 
-        .ai-msg ul { margin: 5px 0 5px 16px; }
-        .ai-msg li { margin-bottom: 3px; }
-        .ai-msg hr { border: none; border-top: 1px solid var(--surface-border); margin: 10px 0; }
-        .ai-msg ol { margin: 5px 0 5px 16px; }
+        .ai-msg ul {
+            margin: 5px 0 5px 16px;
+        }
+
+        .ai-msg li {
+            margin-bottom: 3px;
+        }
+
+        .ai-msg hr {
+            border: none;
+            border-top: 1px solid var(--surface-border);
+            margin: 10px 0;
+        }
+
+        .ai-msg ol {
+            margin: 5px 0 5px 16px;
+        }
 
         .ai-msg code {
             font-family: 'JetBrains Mono', monospace;
@@ -1234,7 +1389,11 @@
             margin-top: 10px;
         }
 
-        .ai-quiz-q { font-weight: 700; margin-bottom: 8px; font-size: 13px; }
+        .ai-quiz-q {
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
 
         .ai-quiz-options {
             display: grid;
@@ -1256,9 +1415,22 @@
             transition: all var(--transition);
         }
 
-        .ai-quiz-opt:hover { border-color: var(--accent-border); background: var(--accent-soft); }
-        .ai-quiz-opt.correct { border-color: var(--success-border); background: var(--success-soft); color: var(--success); }
-        .ai-quiz-opt.wrong   { border-color: var(--danger-border);  background: var(--danger-soft);  color: var(--danger); }
+        .ai-quiz-opt:hover {
+            border-color: var(--accent-border);
+            background: var(--accent-soft);
+        }
+
+        .ai-quiz-opt.correct {
+            border-color: var(--success-border);
+            background: var(--success-soft);
+            color: var(--success);
+        }
+
+        .ai-quiz-opt.wrong {
+            border-color: var(--danger-border);
+            background: var(--danger-soft);
+            color: var(--danger);
+        }
 
         .ai-quiz-exp {
             display: none;
@@ -1282,7 +1454,10 @@
             font-size: 13px;
         }
 
-        .ai-chat-form { display: flex; gap: 7px; }
+        .ai-chat-form {
+            display: flex;
+            gap: 7px;
+        }
 
         /* ---- Attendance & GPA ---- */
         .att-grid {
@@ -1305,7 +1480,10 @@
             margin-bottom: 6px;
         }
 
-        .att-status-group { display: flex; gap: 4px; }
+        .att-status-group {
+            display: flex;
+            gap: 4px;
+        }
 
         .att-choice-btn {
             padding: 4px 8px;
@@ -1320,10 +1498,30 @@
             transition: all var(--transition);
         }
 
-        .att-choice-btn:hover { border-color: var(--text-muted); }
-        .att-choice-btn.active-attended  { background: var(--success-soft); border-color: var(--success-border); color: var(--success); font-weight: 600; }
-        .att-choice-btn.active-missed    { background: var(--danger-soft);  border-color: var(--danger-border);  color: var(--danger);  font-weight: 600; }
-        .att-choice-btn.active-cancelled { background: var(--surface-hover); border-color: var(--text-muted); color: var(--text-secondary); font-weight: 600; }
+        .att-choice-btn:hover {
+            border-color: var(--text-muted);
+        }
+
+        .att-choice-btn.active-attended {
+            background: var(--success-soft);
+            border-color: var(--success-border);
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .att-choice-btn.active-missed {
+            background: var(--danger-soft);
+            border-color: var(--danger-border);
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        .att-choice-btn.active-cancelled {
+            background: var(--surface-hover);
+            border-color: var(--text-muted);
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
 
         .att-stat-row {
             display: flex;
@@ -1355,11 +1553,15 @@
 
         /* ---- Responsive ---- */
         @media (max-width: 1024px) {
-            .telemetry-grid { grid-template-columns: 1fr 1fr; }
+            .telemetry-grid {
+                grid-template-columns: 1fr 1fr;
+            }
         }
 
         @media (max-width: 980px) {
-            .app-shell { grid-template-columns: 1fr; }
+            .app-shell {
+                grid-template-columns: 1fr;
+            }
 
             .sidebar {
                 position: static;
@@ -1368,21 +1570,31 @@
                 border-bottom: 1px solid var(--surface-border);
             }
 
-            .sidebar-nav { flex-direction: row; flex-wrap: wrap; }
+            .sidebar-nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
 
-            .main-content { padding: 16px 14px 36px; }
+            .main-content {
+                padding: 16px 14px 36px;
+            }
 
             .telemetry-grid,
             .workspace-grid,
             .timetable-grid,
             .routine-form,
             .gen-controls,
-            .ai-quiz-options { grid-template-columns: 1fr; }
+            .ai-quiz-options {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (max-width: 680px) {
+
             .att-grid,
-            .gpa-row { grid-template-columns: 1fr; }
+            .gpa-row {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -1451,7 +1663,7 @@
         <main class="main-content">
             <div class="topbar">
                 <div>
-                    <h1 class="page-title" id="page-title">Workspace</h1>
+                    <h1 class="page-title" id="page-title">Dashboard</h1>
                     <div class="page-subtitle" id="page-subtitle">Exams, daily tasks, and focus sessions</div>
                 </div>
                 <div class="clock-display" id="live-clock">--:--:--</div>
@@ -1467,13 +1679,15 @@
             </div>
 
             <!-- Post-Class Attendance Reminder Banner -->
-            <div class="alert-banner" id="attendance-banner" style="background: var(--accent-soft); border-color: rgba(37, 99, 235, 0.3);">
+            <div class="alert-banner" id="attendance-banner"
+                style="background: var(--accent-soft); border-color: rgba(37, 99, 235, 0.3);">
                 <div>
                     <i class="fa-solid fa-user-check" style="color: var(--accent); margin-right: 8px;"></i>
                     <span id="attendance-banner-text">Classes ended for today — log your attendance.</span>
                 </div>
                 <div style="display: flex; align-items: center; gap: 8px;">
-                    <button type="button" class="primary-btn" id="attendance-banner-go" style="padding: 6px 11px; font-size: 0.78rem;">Log Attendance</button>
+                    <button type="button" class="primary-btn" id="attendance-banner-go"
+                        style="padding: 6px 11px; font-size: 0.78rem;">Log Attendance</button>
                     <button class="delete-btn" id="dismiss-attendance-banner"><i class="fa-solid fa-xmark"></i></button>
                 </div>
             </div>
@@ -1484,8 +1698,10 @@
                     <!-- Weather -->
                     <div class="card">
                         <div class="card-header">
-                            <span class="card-title"><i class="fa-solid fa-location-dot"></i> <span id="weather-city">Detecting Location...</span></span>
-                            <button class="delete-btn" id="relocate-btn" title="Re-detect GPS Location"><i class="fa-solid fa-rotate"></i></button>
+                            <span class="card-title"><i class="fa-solid fa-location-dot"></i> <span
+                                    id="weather-city">Detecting Location...</span></span>
+                            <button class="delete-btn" id="relocate-btn" title="Re-detect GPS Location"><i
+                                    class="fa-solid fa-rotate"></i></button>
                         </div>
                         <div class="weather-main">
                             <div>
@@ -1496,22 +1712,40 @@
                                 <div class="weather-condition" id="weather-condition">Syncing sky conditions...</div>
                                 <div class="weather-meta" id="weather-meta">Humidity --% • Wind -- km/h</div>
                             </div>
-                            <i class="fa-solid fa-cloud-sun" id="weather-icon" style="font-size: 2rem; color: var(--accent);"></i>
+                            <i class="fa-solid fa-cloud-sun" id="weather-icon"
+                                style="font-size: 2rem; color: var(--accent);"></i>
                         </div>
                     </div>
 
                     <!-- Prayer Schedule -->
                     <div class="card">
                         <div class="card-header">
-                            <span class="card-title"><i class="fa-solid fa-mosque"></i> <span id="prayer-city">Prayer Schedule</span></span>
-                            <span id="next-prayer-badge" style="font-size: 0.72rem; color: var(--accent); font-weight: 600;">SYNCING</span>
+                            <span class="card-title"><i class="fa-solid fa-mosque"></i> <span id="prayer-city">Prayer
+                                    Schedule</span></span>
+                            <span id="next-prayer-badge"
+                                style="font-size: 0.72rem; color: var(--accent); font-weight: 600;">SYNCING</span>
                         </div>
                         <div class="prayer-list" id="prayer-list">
-                            <div class="prayer-slot"><div class="prayer-name">Fajr</div><div class="prayer-time">--:--</div></div>
-                            <div class="prayer-slot"><div class="prayer-name">Dhuhr</div><div class="prayer-time">--:--</div></div>
-                            <div class="prayer-slot"><div class="prayer-name">Asr</div><div class="prayer-time">--:--</div></div>
-                            <div class="prayer-slot"><div class="prayer-name">Maghrib</div><div class="prayer-time">--:--</div></div>
-                            <div class="prayer-slot"><div class="prayer-name">Isha</div><div class="prayer-time">--:--</div></div>
+                            <div class="prayer-slot">
+                                <div class="prayer-name">Fajr</div>
+                                <div class="prayer-time">--:--</div>
+                            </div>
+                            <div class="prayer-slot">
+                                <div class="prayer-name">Dhuhr</div>
+                                <div class="prayer-time">--:--</div>
+                            </div>
+                            <div class="prayer-slot">
+                                <div class="prayer-name">Asr</div>
+                                <div class="prayer-time">--:--</div>
+                            </div>
+                            <div class="prayer-slot">
+                                <div class="prayer-name">Maghrib</div>
+                                <div class="prayer-time">--:--</div>
+                            </div>
+                            <div class="prayer-slot">
+                                <div class="prayer-name">Isha</div>
+                                <div class="prayer-time">--:--</div>
+                            </div>
                         </div>
                     </div>
 
@@ -1519,7 +1753,8 @@
                     <div class="card">
                         <div class="card-header">
                             <span class="card-title"><i class="fa-solid fa-quote-left"></i> Daily Note</span>
-                            <button class="delete-btn" id="refresh-quote" title="New Quote"><i class="fa-solid fa-rotate"></i></button>
+                            <button class="delete-btn" id="refresh-quote" title="New Quote"><i
+                                    class="fa-solid fa-rotate"></i></button>
                         </div>
                         <p class="quote-text" id="quote-text">"First, solve the problem. Then, write the code."</p>
                         <div class="quote-author" id="quote-author">— John Johnson</div>
@@ -1536,7 +1771,8 @@
 
                         <form id="exam-form">
                             <div class="form-row" style="grid-template-columns: 1.2fr 0.9fr 0.75fr;">
-                                <input type="text" id="exam-subject" placeholder="Subject (e.g., Physics, ICT)" required>
+                                <input type="text" id="exam-subject" placeholder="Subject (e.g., Physics, ICT)"
+                                    required>
                                 <div class="date-input-wrapper" id="date-wrapper">
                                     <input type="date" id="exam-date" required>
                                     <i class="fa-regular fa-calendar-days calendar-icon-inside"></i>
@@ -1544,7 +1780,8 @@
                                 <input type="time" id="exam-time" title="Exam Start Time (optional)">
                             </div>
                             <div style="display: flex; gap: 8px;">
-                                <input type="text" id="exam-topics" placeholder="Syllabus topics separated by commas" required>
+                                <input type="text" id="exam-topics" placeholder="Syllabus topics separated by commas"
+                                    required>
                                 <button type="submit" class="primary-btn"><i class="fa-solid fa-plus"></i> Add</button>
                             </div>
                         </form>
@@ -1559,7 +1796,8 @@
                         <div class="card">
                             <div class="card-header">
                                 <span class="card-title"><i class="fa-solid fa-stopwatch"></i> Focus Timer</span>
-                                <button class="icon-btn" id="focus-lock-btn" style="height: 28px; padding: 0 9px; font-size: 0.74rem;">
+                                <button class="icon-btn" id="focus-lock-btn"
+                                    style="height: 28px; padding: 0 9px; font-size: 0.74rem;">
                                     <i class="fa-solid fa-eye-slash"></i> <span>Dim Others</span>
                                 </button>
                             </div>
@@ -1571,8 +1809,10 @@
                                 </div>
                                 <div class="timer-readout" id="timer-display">25:00</div>
                                 <div class="timer-controls">
-                                    <button class="primary-btn" id="timer-start"><i class="fa-solid fa-play"></i> Start</button>
-                                    <button class="icon-btn" id="timer-reset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                                    <button class="primary-btn" id="timer-start"><i class="fa-solid fa-play"></i>
+                                        Start</button>
+                                    <button class="icon-btn" id="timer-reset"><i class="fa-solid fa-rotate-left"></i>
+                                        Reset</button>
                                 </div>
                             </div>
                         </div>
@@ -1580,7 +1820,8 @@
                         <div class="card">
                             <div class="card-header">
                                 <span class="card-title"><i class="fa-solid fa-list-check"></i> Daily Tasks</span>
-                                <span id="task-counter" style="font-size: 0.75rem; color: var(--text-muted);">0 left</span>
+                                <span id="task-counter" style="font-size: 0.75rem; color: var(--text-muted);">0
+                                    left</span>
                             </div>
 
                             <form id="task-form" class="task-input-group">
@@ -1602,7 +1843,8 @@
                 <div class="card" id="timetable-card">
                     <div class="card-header">
                         <span class="card-title"><i class="fa-solid fa-calendar-week"></i> Weekly Study Timetable</span>
-                        <span style="font-size: 0.76rem; color: var(--text-muted);">Class-aware schedule with 25m breaks</span>
+                        <span style="font-size: 0.76rem; color: var(--text-muted);">Class-aware schedule with 25m
+                            breaks</span>
                     </div>
 
                     <div class="timetable-grid">
@@ -1630,16 +1872,19 @@
                                 </select>
                                 <input type="time" id="routine-start" required>
                                 <input type="time" id="routine-end" required>
-                                <button type="submit" class="primary-btn" style="padding: 8px 11px;"><i class="fa-solid fa-plus"></i></button>
+                                <button type="submit" class="primary-btn" style="padding: 8px 11px;"><i
+                                        class="fa-solid fa-plus"></i></button>
                             </form>
 
                             <div class="copy-bar">
                                 <span>Copy <strong id="copy-source-label">Monday</strong> to:</span>
                                 <div style="display: flex; gap: 6px;">
-                                    <button type="button" class="secondary-btn" id="copy-next-day-btn" style="padding: 5px 9px; font-size: 0.74rem;">
+                                    <button type="button" class="secondary-btn" id="copy-next-day-btn"
+                                        style="padding: 5px 9px; font-size: 0.74rem;">
                                         <i class="fa-regular fa-copy"></i> Next Day
                                     </button>
-                                    <button type="button" class="secondary-btn" id="copy-weekdays-btn" style="padding: 5px 9px; font-size: 0.74rem;">
+                                    <button type="button" class="secondary-btn" id="copy-weekdays-btn"
+                                        style="padding: 5px 9px; font-size: 0.74rem;">
                                         <i class="fa-solid fa-layer-group"></i> Mon–Sat
                                     </button>
                                 </div>
@@ -1649,9 +1894,11 @@
 
                             <div class="gen-controls">
                                 <button type="button" class="primary-btn" id="gen-selected-day-btn">
-                                    <i class="fa-solid fa-calendar-day"></i> Plan <span id="gen-btn-day">Selected Day</span>
+                                    <i class="fa-solid fa-calendar-day"></i> Plan <span id="gen-btn-day">Selected
+                                        Day</span>
                                 </button>
-                                <button type="button" class="secondary-btn" id="gen-week-btn" style="justify-content: center;">
+                                <button type="button" class="secondary-btn" id="gen-week-btn"
+                                    style="justify-content: center;">
                                     <i class="fa-solid fa-calendar-week"></i> Plan Full Week
                                 </button>
                             </div>
@@ -1660,11 +1907,13 @@
                         <div class="sub-panel">
                             <div class="sub-title">
                                 <span>2. Generated Study Plan</span>
-                                <span id="timetable-updated" style="font-size: 0.72rem; color: var(--text-muted);">Ready</span>
+                                <span id="timetable-updated"
+                                    style="font-size: 0.72rem; color: var(--text-muted);">Ready</span>
                             </div>
 
                             <div class="feasibility-bar" id="feasibility-bar">
-                                <span>Add your classes on the left and exams in Workspace, then generate your plan.</span>
+                                <span>Add your classes on the left and exams in Workspace, then generate your
+                                    plan.</span>
                             </div>
 
                             <div class="schedule-slots" id="schedule-slots">
@@ -1682,12 +1931,15 @@
                     <div style="display: flex; flex-direction: column; gap: 20px;">
                         <div class="card">
                             <div class="card-header">
-                                <span class="card-title"><i class="fa-solid fa-clipboard-check"></i> Today's Class Check-In</span>
-                                <span id="att-today-status" style="font-size: 0.74rem; color: var(--text-muted);">Checking schedule...</span>
+                                <span class="card-title"><i class="fa-solid fa-clipboard-check"></i> Today's Class
+                                    Check-In</span>
+                                <span id="att-today-status"
+                                    style="font-size: 0.74rem; color: var(--text-muted);">Checking schedule...</span>
                             </div>
                             <div id="att-checkin-list"></div>
                             <div style="display: flex; justify-content: flex-end; margin-top: 10px;">
-                                <button type="button" class="primary-btn" id="att-save-today-btn" style="display: none;">
+                                <button type="button" class="primary-btn" id="att-save-today-btn"
+                                    style="display: none;">
                                     <i class="fa-solid fa-check"></i> Save Today's Attendance
                                 </button>
                             </div>
@@ -1695,7 +1947,8 @@
 
                         <div class="card">
                             <div class="card-header">
-                                <span class="card-title"><i class="fa-solid fa-chart-simple"></i> Subject Attendance</span>
+                                <span class="card-title"><i class="fa-solid fa-chart-simple"></i> Subject
+                                    Attendance</span>
                                 <span style="font-size: 0.74rem; color: var(--text-muted);">75% minimum target</span>
                             </div>
                             <div id="att-summary-list">
@@ -1707,12 +1960,15 @@
                     <!-- Right: Last Class Date & Semester GPA Calculator -->
                     <div class="card">
                         <div class="card-header">
-                            <span class="card-title"><i class="fa-solid fa-graduation-cap"></i> Semester End &amp; GPA</span>
+                            <span class="card-title"><i class="fa-solid fa-graduation-cap"></i> Semester End &amp;
+                                GPA</span>
                             <span id="gpa-semester-badge" class="ai-badge">In Progress</span>
                         </div>
 
-                        <div style="margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--surface-border);">
-                            <label for="last-class-date" style="display: block; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;">
+                        <div
+                            style="margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--surface-border);">
+                            <label for="last-class-date"
+                                style="display: block; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;">
                                 Last Day of Classes (triggers GPA calculation)
                             </label>
                             <div style="display: flex; gap: 8px; align-items: center;">
@@ -1721,10 +1977,12 @@
                             </div>
                         </div>
 
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 12px 14px; border-radius: 10px; background: var(--surface-subtle); border: 1px solid var(--surface-border);">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 12px 14px; border-radius: 10px; background: var(--surface-subtle); border: 1px solid var(--surface-border);">
                             <div>
                                 <div style="font-size: 0.76rem; color: var(--text-muted);">Calculated Semester GPA</div>
-                                <div style="font-size: 0.74rem; color: var(--text-muted);" id="gpa-credits-label">0 total credits</div>
+                                <div style="font-size: 0.74rem; color: var(--text-muted);" id="gpa-credits-label">0
+                                    total credits</div>
                             </div>
                             <div class="gpa-readout" id="gpa-value">0.00</div>
                         </div>
@@ -1733,7 +1991,8 @@
 
                         <form id="gpa-add-form" style="display: flex; gap: 8px; margin-top: 10px;">
                             <input type="text" id="gpa-new-subject" placeholder="Add course (e.g., Physics)" required>
-                            <button type="submit" class="secondary-btn"><i class="fa-solid fa-plus"></i> Add Course</button>
+                            <button type="submit" class="secondary-btn"><i class="fa-solid fa-plus"></i> Add
+                                Course</button>
                         </form>
                     </div>
                 </div>
@@ -1747,7 +2006,8 @@
                             <span class="card-title"><i class="fa-solid fa-terminal"></i> Study Assistant</span>
                         </div>
                         <div style="display: flex; align-items: center; gap: 8px;">
-                            <button type="button" class="icon-btn" id="ai-reset-chat-btn" title="Start fresh conversation">
+                            <button type="button" class="icon-btn" id="ai-reset-chat-btn"
+                                title="Start fresh conversation">
                                 <i class="fa-solid fa-rotate-right"></i> <span>New Chat</span>
                             </button>
                         </div>
@@ -1755,7 +2015,8 @@
 
                     <div class="ai-key-bar" id="ai-key-bar" style="display: none;">
                         <div class="ai-key-input-wrap">
-                            <input type="password" id="ai-api-key-input" placeholder="Local dev only: paste Gemini API key..." autocomplete="off">
+                            <input type="password" id="ai-api-key-input"
+                                placeholder="Local dev only: paste Gemini API key..." autocomplete="off">
                             <button type="button" class="ai-key-eye" id="ai-key-eye" title="Show/Hide API Key">
                                 <i class="fa-solid fa-eye"></i>
                             </button>
@@ -1789,12 +2050,14 @@
 
                     <div class="ai-feed" id="ai-feed">
                         <div class="empty-state" id="ai-empty-state">
-                            Use a quick action above or ask any study question below. Your exams, syllabus progress, today's classes, and tasks are shared automatically.
+                            Use a quick action above or ask any study question below. Your exams, syllabus progress,
+                            today's classes, and tasks are shared automatically.
                         </div>
                     </div>
 
                     <form class="ai-chat-form" id="ai-chat-form">
-                        <input type="text" id="ai-chat-input" placeholder="Ask about a syllabus topic, request a study plan, or follow up..." required>
+                        <input type="text" id="ai-chat-input"
+                            placeholder="Ask about a syllabus topic, request a study plan, or follow up..." required>
                         <button type="submit" class="primary-btn" id="ai-send-btn">
                             <i class="fa-solid fa-paper-plane"></i> Send
                         </button>
@@ -3968,4 +4231,5 @@
         setInterval(checkAttendanceAndGpaTriggers, 60000);
     </script>
 </body>
+
 </html>

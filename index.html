@@ -11,29 +11,29 @@
     <style>
         /* Clean Light & Dark Product Variables */
         :root {
-            --bg-canvas: #f6f7f9;
+            --bg-canvas: #f8f9fa;
             --surface: #ffffff;
-            --surface-border: #e4e4e7;
-            --text-main: #18181b;
-            --text-muted: #71717a;
-            --accent: #2563eb;
-            --accent-hover: #1d4ed8;
-            --accent-soft: rgba(37, 99, 235, 0.1);
+            --surface-border: #e5e7eb;
+            --text-main: #0f1115;
+            --text-muted: #6b7280;
+            --accent: #5e6ad2;
+            --accent-hover: #4c57bd;
+            --accent-soft: rgba(94, 106, 210, 0.1);
             --input-bg: #ffffff;
             --shadow: 0 4px 20px rgba(16, 24, 40, 0.06);
         }
 
         [data-theme="dark"] {
-            --bg-canvas: #09090b;
-            --surface: #121215;
-            --surface-border: #27272a;
-            --text-main: #fafafa;
-            --text-muted: #a1a1aa;
-            --accent: #3b82f6;
-            --accent-hover: #60a5fa;
-            --accent-soft: rgba(59, 130, 246, 0.14);
-            --input-bg: #0e0e11;
-            --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+            --bg-canvas: #0b0c0e;
+            --surface: #15171b;
+            --surface-border: #23252a;
+            --text-main: #f7f8f8;
+            --text-muted: #8a8f98;
+            --accent: #5e6ad2;
+            --accent-hover: #717ce0;
+            --accent-soft: rgba(94, 106, 210, 0.14);
+            --input-bg: #101114;
+            --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
         }
 
         body {
@@ -317,7 +317,14 @@
             browserSessionPersistence
         } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js";
 
-        const configRes = await fetch("/api/config"); const firebaseConfig = await configRes.json();
+        const firebaseConfig = {
+            apiKey: "AIzaSyCTGWltJgpkFYfuVaiphAuERzzONhio3Kw",
+            authDomain: "student-dashboard-b13ed.firebaseapp.com",
+            projectId: "student-dashboard-b13ed",
+            storageBucket: "student-dashboard-b13ed.firebasestorage.app",
+            messagingSenderId: "177704854489",
+            appId: "1:177704854489:web:665f287ee8bf056031efc8"
+        };
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
